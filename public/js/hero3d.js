@@ -9,7 +9,7 @@
 
    three.js r186, WebGLRenderer. No build step. */
 import * as THREE from './vendor/three.module.min.js';
-import { buildContent } from './content3d.js?v=20';
+import { buildContent } from './content3d.js?v=23';
 import { buildHall } from './hall.js?v=10';
 
 /* ---------- The hall, measured on the plate (assets/hall/plate.webp, in its pixels) ---------- */
@@ -1079,42 +1079,61 @@ for (const scene of SCENES) {
 }
 let chapterIndex = -1, lastUI = -1;
 const conceptMiddle = (pos('ch1') + pos('slide2title')) / 2;
+const behaviorStep = (pos('out') - pos('ch3')) / 3;
 const timelineStops = [
-  { start: 0, label: 'Giới thiệu', script: 'Giới thiệu chuyên đề trong bảo tàng' },
-  { start: pos('in'), label: 'Chuyển cảnh', script: 'Phóng vào ảnh · Hiệu ứng cháy chuyển sang phiên họp' },
-  { start: pos('ch1'), label: 'Khái niệm', script: 'Slide 1 · Định nghĩa tham nhũng' },
-  { start: conceptMiddle, label: '3 dấu hiệu', script: 'Slide 1 · Chủ thể · Phương thức · Động cơ, mục đích' },
-  { start: pos('slide2title'), label: 'Slide 2', script: 'Mở rộng khái niệm – Nhận diện “Tiêu cực”' },
-  { start: pos('ch2'), label: 'Tiêu cực', script: 'Slide 2 · Vì sao bổ sung · Bản chất · Mối quan hệ với tham nhũng' },
-  { start: pos('ch3'), label: 'Demo 3', script: 'Nội dung mẫu chưa thay · Desolation' },
-  { start: pos('out'), label: 'Kết thúc', script: 'Quay ra bảo tàng · Phần kết mẫu' },
-  { start: pos('return'), label: 'Về đầu', script: 'Trở về phần giới thiệu' },
+  { start: 0, label: 'Giới thiệu', script: 'Giới thiệu chuyên đề' },
+  { start: pos('ch1'), transitionMs: 3000, label: 'Khái niệm', script: 'Slide 1 · Định nghĩa tham nhũng' },
+  { start: conceptMiddle, label: '3 dấu hiệu', script: 'Slide 1 · Ba dấu hiệu nhận diện' },
+  { start: pos('slide2title') + 0.001, label: 'Slide 2', script: 'Nhận diện tiêu cực' },
+  { start: pos('ch2', 3), transitionMs: 2200, label: 'Tiêu cực', script: 'Slide 2 · Bản chất và mối quan hệ' },
+  { start: pos('ch2', 10.2), transitionMs: 3400, label: 'Kiểm soát quyền lực', script: 'Ngăn chặn tham nhũng' },
+  { start: pos('ch3') + 0.001, label: 'Nhóm 1', script: 'Chiếm đoạt & trục lợi trực tiếp · Việt Á' },
+  { start: pos('ch3') + behaviorStep + 0.001, label: 'Nhóm 2', script: 'Lạm quyền trong công vụ · Sài Gòn Đại Ninh' },
+  { start: pos('ch3') + behaviorStep * 2 + 0.001, label: 'Nhóm 3', script: 'Nhũng nhiễu & bao che · Cục Đăng kiểm' },
+  { start: pos('out') - 0.001, transitionMs: 1400, kind: 'part2', label: 'Phần 2', script: 'Tác hại và nhiệm vụ phòng, chống tham nhũng, tiêu cực' },
+  { start: pos('out') - 0.0006, transitionMs: 1400, kind: 'part3', label: 'Phần 3', script: 'Những thắng lợi vĩ đại của cách mạng Việt Nam' },
+  { start: pos('out') - 0.0003, transitionMs: 1400, kind: 'part4', label: 'Phần 4', script: 'Những bài học lớn và liên hệ hiện nay' },
+  { start: pos('finale', 1), transitionMs: 3500, label: 'Cảm ơn', script: 'Quay ra bảo tàng · Cảm ơn thầy cô và các bạn' },
 ];
+let presentationPage = 0;
+let presentationProgress = 0;
+let pageTransition = null;
 const timelineButtons = timelineStops.map((stop, i) => {
   const button = document.createElement('button');
   button.type = 'button'; button.textContent = stop.label;
   button.title = stop.script;
   button.setAttribute('aria-label', `Đến ${stop.label}: ${stop.script}`);
-  button.addEventListener('click', () => scrollToProgress(stop.start + (i ? 0.001 : 0)));
+  button.addEventListener('click', () => goToPage(i));
   el('timelineTrack').append(button);
   return button;
 });
 let timelineIndex = -1, timelinePercent = -1;
-// Reserve the bar's actual height, including wrapping and mobile browser insets.
-const timelineBar = document.querySelector('.scroll-timeline');
-function measureTimelineSpace() {
-  const space = stage.getBoundingClientRect().bottom - timelineBar.getBoundingClientRect().top + 20;
-  stage.style.setProperty('--timeline-space', `${Math.ceil(space)}px`);
-}
-new ResizeObserver(measureTimelineSpace).observe(timelineBar);
-window.addEventListener('resize', measureTimelineSpace);
-measureTimelineSpace();
+// Vertical navigation no longer occupies the bottom of the slide.
+stage.style.setProperty('--timeline-space', '42px');
+el('pagePrev').addEventListener('click', () => goToPage(presentationPage - 1));
+el('pageNext').addEventListener('click', () => goToPage(presentationPage + 1));
 function updateUI(p) {
+  const coverKind = timelineStops[presentationPage].kind;
+  const partTwoOn = ['part2', 'part3', 'part4'].includes(coverKind);
+  [['part2', 'partTwoScene'], ['part3', 'partThreeScene'], ['part4', 'partFourScene']].forEach(([kind, id]) => {
+    const section = el(id), active = coverKind === kind;
+    section.classList.toggle('is-on', active);
+    section.setAttribute('aria-hidden', String(!active));
+  });
+  stage.classList.toggle('has-part-two', partTwoOn);
+  const behaviorOn = !partTwoOn && p >= pos('ch3') && p < pos('out');
+  const behaviorIndex = Math.min(2, Math.max(0, Math.floor((p - pos('ch3')) / behaviorStep)));
+  const behaviorScene = el('behaviorScene');
+  behaviorScene.classList.toggle('is-on', behaviorOn);
+  behaviorScene.setAttribute('aria-hidden', String(!behaviorOn));
+  stage.classList.toggle('has-behavior', behaviorOn);
+  behaviorScene.querySelectorAll('[data-behavior]').forEach((panel, i) => { panel.hidden = i !== behaviorIndex; });
   const slide2TitleOn = p >= pos('slide2title') && p < pos('ch2');
   el('slide2Title').classList.toggle('is-on', slide2TitleOn);
   el('slide2Title').setAttribute('aria-hidden', String(!slide2TitleOn));
-  let activeStop = 0;
-  timelineStops.forEach((stop, i) => { if (p >= stop.start) activeStop = i; });
+  const activeStop = presentationPage;
+  el('pagePrev').disabled = activeStop === 0;
+  el('pageNext').disabled = activeStop === timelineStops.length - 1;
   if (timelineIndex !== activeStop) {
     timelineIndex = activeStop;
     el('timelineScript').textContent = `Kịch bản: ${timelineStops[activeStop].script}`;
@@ -1177,11 +1196,75 @@ function updateUI(p) {
 
 // Navigation
 let leap = false;   // the page has been sent somewhere (a chapter in the rail, the logo): the picture goes there at once, the films' and the last hall's weight is not put on it
-function scrollToProgress(p) {
-  leap = true;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  window.scrollTo({ top: p * max, behavior: reducedMotion ? 'auto' : 'smooth' });
+function goToPage(index) {
+  const nextPage = Math.max(0, Math.min(timelineStops.length - 1, index));
+  if (nextPage === presentationPage) return;
+  const previousPage = presentationPage;
+  // Only adjacent pages with a real scene effect play the timeline.
+  // Text changes and direct jumps to other pages are immediate.
+  const museumEnding = nextPage === timelineStops.length - 1;
+  const duration = museumEnding ? timelineStops[nextPage].transitionMs
+    : Math.abs(nextPage - previousPage) === 1
+      ? (timelineStops[Math.max(nextPage, previousPage)].transitionMs || 0) : 0;
+  // Always retain the original pull back into the museum for the thank-you page.
+  const transitionFrom = museumEnding ? Math.max(current, pos('out')) : current;
+  presentationPage = nextPage;
+  presentationProgress = timelineStops[presentationPage].start;
+  pageTransition = !reducedMotion && duration > 0 ? {
+    from: transitionFrom, to: presentationProgress, start: performance.now(), ms: duration,
+  } : null;
+  if (!pageTransition) current = target = presentationProgress;
+  glide = null;
+  leap = false;
+  updateUI(current);
 }
+function scrollToProgress(p) {
+  let closest = 0;
+  timelineStops.forEach((stop, i) => {
+    if (Math.abs(stop.start - p) < Math.abs(timelineStops[closest].start - p)) closest = i;
+  });
+  goToPage(closest);
+}
+// A wheel gesture advances exactly one page; momentum events cannot skip pages.
+let wheelLast = -Infinity, pageChangedAt = -Infinity, wheelDistance = 0;
+const navigationBlocked = (event) => !entered || !el('overlay').hidden ||
+  event.target.closest?.('input, textarea, select, [contenteditable="true"]');
+window.addEventListener('wheel', (event) => {
+  if (event.ctrlKey || navigationBlocked(event)) return;
+  event.preventDefault();
+  const now = performance.now();
+  const freshGesture = now - wheelLast > 180;
+  wheelLast = now;
+  if (freshGesture) wheelDistance = 0;
+  if (pageTransition || now - pageChangedAt < 250 || (!freshGesture && wheelDistance === null)) return;
+  const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+  wheelDistance += delta;
+  if (Math.abs(wheelDistance) < 24) return;
+  goToPage(presentationPage + Math.sign(wheelDistance));
+  pageChangedAt = now;
+  wheelDistance = null;
+}, { passive: false });
+window.addEventListener('keydown', (event) => {
+  if (navigationBlocked(event) || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.closest?.('button, a') && (event.key === ' ' || event.key === 'Enter')) return;
+  const steps = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ' ': event.shiftKey ? -1 : 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 };
+  if (!(event.key in steps) && event.key !== 'Home' && event.key !== 'End') return;
+  event.preventDefault();
+  if (event.repeat) return;
+  goToPage(event.key === 'Home' ? 0 : event.key === 'End' ? timelineStops.length - 1 : presentationPage + steps[event.key]);
+});
+let touchOrigin = null;
+window.addEventListener('touchstart', (event) => {
+  touchOrigin = navigationBlocked(event) || event.touches.length !== 1 ? null : [event.touches[0].clientX, event.touches[0].clientY];
+}, { passive: true });
+window.addEventListener('touchend', (event) => {
+  if (!touchOrigin || navigationBlocked(event) || !event.changedTouches.length) return;
+  const dx = event.changedTouches[0].clientX - touchOrigin[0];
+  const dy = event.changedTouches[0].clientY - touchOrigin[1];
+  touchOrigin = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 50) return;
+  goToPage(presentationPage + (Math.abs(dy) >= Math.abs(dx) ? Math.sign(-dy) : Math.sign(-dx)));
+}, { passive: true });
 // On a phone there is no card: the chapter you are in shows "Click to view" on its thumbnail and opens the original.
 railItems.forEach((item, i) => item.addEventListener('click', () => {
   if (phone.matches && i === chapterIndex && stage.classList.contains('has-card')) openOverlay(CHAPTERS[i].overlay); else scrollToProgress(CHAPTERS[i].start + 0.021);
@@ -1205,7 +1288,7 @@ function stepGlide(now) {
   if (u >= 1) glide = null;
 }
 ['wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, () => { glide = null; leap = false; }, { passive: true }));
-againBtn.addEventListener('click', () => glideToEnd(AGAIN_MS));
+againBtn.addEventListener('click', () => goToPage(0));
 
 // The original painting
 let entered = false;   // the preloader is gone and the hall is on screen
@@ -1251,23 +1334,17 @@ let lastFilm = null, lastP = 0, onFilm = false, heldOf = null;   // onFilm: the 
 const shift = new THREE.Matrix4();
 
 function update(dt) {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  target = max > 0 ? clamp(window.scrollY / max) : 0;
-  if (reducedMotion) current = target;
-  else {
-    // The picture follows the scroll with a little weight. Inside a film more of it, and no faster than a film can be
-    // watched: the scroll is a hand on the reel, not a switch. In the last hall slower still, so that each of its two
-    // screens (the closing words; "Watch again") is come to and seen, and not run past on the momentum of a flick.
-    const was = current, ahead = (target - current) * T_TOTAL;                                          // how far the scroll is ahead, in seconds of the timeline
-    const inFilms = current >= filmsFrom && current < filmsTo, inLast = current >= lastFrom && current < lastTo;
-    current += (target - current) * (1 - Math.exp(-dt * (inFilms ? 2.3 : inLast ? 2.6 : 4)));
-    if (leap && Math.abs(ahead) < 0.05) leap = false;
-    const most = glide || leap || Math.abs(ahead) > 14 ? Infinity : inLast && ahead > 0 ? 1.6 : inFilms ? 3.4 : Infinity;   // seconds of the timeline per second (a jump from far away, or "Watch again", is not held back)
-    if (Math.abs(current - was) * T_TOTAL > most * dt) current = was + Math.sign(current - was) * most * dt / T_TOTAL;
-  }
-  if (Math.abs(target - current) < 0.00002) current = target;
-  // The film is a circle: its end is the hall it began in. Reaching the end puts the page back at the top, unseen.
-  if (current >= 0.9995 && target >= 0.9995) { glide = null; window.scrollTo(0, 0); current = target = 0; }
+  // Play the original camera, shader and gate effects along the timeline,
+  // then hold the destination exactly. Wheel momentum never controls this motion.
+  if (pageTransition) {
+    const progress = clamp((performance.now() - pageTransition.start) / pageTransition.ms);
+    const eased = progress * progress * (3 - 2 * progress);
+    current = target = lerp(pageTransition.from, pageTransition.to, eased);
+    if (progress >= 1) {
+      current = target = presentationProgress;
+      pageTransition = null;
+    }
+  } else current = target = presentationProgress;
   if (hold) current = target = clamp(hold.t / T_TOTAL);
 
   const k2 = 1 - Math.exp(-dt * 3.2);

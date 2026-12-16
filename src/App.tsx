@@ -29,8 +29,7 @@ export default function App() {
         <section className="chapter-title" id="slide2Title" aria-hidden="true" aria-labelledby="slide2Heading">
           <p className="chapter-title__top">Chuyên đề</p>
           <div className="chapter-title__frame">
-            <p className="chapter-title__number">Slide 2</p>
-            <h2 id="slide2Heading">Mở rộng khái niệm – Nhận diện “Tiêu cực”</h2>
+            <h2 id="slide2Heading">Mở rộng khái niệm – Nhận diện “<span style={{ color: '#f3cb81' }}>Tiêu cực</span>”</h2>
           </div>
         </section>
         <section className="concept-scene" id="conceptScene" aria-hidden="true" aria-label="Khái niệm và chủ thể thực hiện hành vi tham nhũng">
@@ -40,12 +39,10 @@ export default function App() {
           </figure>
           <div className="concept-scene__copy">
             <div id="conceptDefinition">
-              <p className="concept-scene__label">Slide 1 · Khái niệm</p>
               <h1>Tham nhũng là gì?</h1>
               <p>Tham nhũng là hành vi của người <strong>có chức vụ, quyền hạn</strong> đã <strong>lợi dụng chức vụ, quyền hạn đó</strong> <strong>vì vụ lợi.</strong></p>
             </div>
             <div id="conceptSubject" hidden>
-              <p className="concept-scene__label">Slide 1 · Đặc điểm của tham nhũng</p>
               <h2>3 dấu hiệu nhận diện cốt lõi</h2>
               <ol className="concept-scene__signs">
                 <li><strong>Chủ thể thực hiện:</strong> Phải là người có chức vụ, quyền hạn (cán bộ, công chức, viên chức hoặc người được giao thực hiện nhiệm vụ công vụ).</li>
@@ -54,7 +51,6 @@ export default function App() {
               </ol>
             </div>
             <div id="negativeContent" hidden>
-              <p className="concept-scene__label">Slide 2 · Mở rộng khái niệm</p>
               <h2>Nhận diện “Tiêu cực”</h2>
               <ul className="concept-scene__signs">
                 <li><strong>Vì sao bổ sung “Tiêu cực” (từ Đại hội XIII – 2021)?</strong> Bao quát cả các hành vi suy thoái chưa đến mức xử lý hình sự nhưng làm hỏng bộ máy.</li>
@@ -64,6 +60,69 @@ export default function App() {
             </div>
             <p className="concept-scene__next" id="conceptNext">Cuộn tiếp để xem 3 dấu hiệu nhận diện ↓</p>
           </div>
+        </section>
+        <section className="behavior-scene" id="behaviorScene" aria-hidden="true" aria-label="Slide 3: Biểu hiện qua các hành vi tham nhũng phổ biến">
+          <header className="behavior-scene__heading">
+            <h2>Những hành vi tham nhũng phổ biến</h2>
+          </header>
+          <article className="behavior-panel" data-behavior="0">
+            <figure>
+              <img src="assets/custom/viet-a.jpg" alt="Phan Quốc Việt tại phiên tòa liên quan Công ty Việt Á, ngày 27/12/2023" />
+              <figcaption>Vụ Việt Á · Ảnh: Phúc Bình / Báo Thanh Niên · 27/12/2023</figcaption>
+            </figure>
+            <div className="behavior-panel__copy">
+              <p className="behavior-panel__number">Nhóm 01 / 03</p>
+              <h3>Chiếm đoạt &amp; trục lợi trực tiếp</h3>
+              <ul><li>Tham ô tài sản; lạm dụng chức vụ, quyền hạn để chiếm đoạt tài sản.</li><li>Đưa, nhận và môi giới hối lộ.</li></ul>
+              <p className="behavior-panel__example"><strong>Ví dụ: Vụ Việt Á</strong><br />Minh họa hành vi đưa, nhận hối lộ để trục lợi.</p>
+              <a href="https://thanhnien.vn/hinh-anh-dau-tien-tai-toa-an-ve-ong-chu-cong-ty-viet-a-phan-quoc-viet-18523122708353711.htm" target="_blank" rel="noreferrer">Nguồn ảnh: Báo Thanh Niên ↗</a>
+            </div>
+          </article>
+          <article className="behavior-panel" data-behavior="1" hidden>
+            <figure>
+              <img src="assets/custom/sai-gon-dai-ninh.jpg" alt="Các bị cáo tại phiên tòa vụ Sài Gòn Đại Ninh, tháng 1/2025" />
+              <figcaption>Vụ Sài Gòn Đại Ninh · Nguồn ảnh: Báo Công lý · 17/01/2025</figcaption>
+            </figure>
+            <div className="behavior-panel__copy">
+              <p className="behavior-panel__number">Nhóm 02 / 03</p>
+              <h3>Lạm quyền trong công vụ</h3>
+              <ul><li>Lợi dụng chức vụ, quyền hạn làm trái quy định vì vụ lợi.</li><li>Lạm quyền hoặc gây ảnh hưởng đến người khác để trục lợi.</li></ul>
+              <p className="behavior-panel__example"><strong>Ví dụ: Vụ Sài Gòn Đại Ninh</strong><br />Can thiệp, làm thay đổi kết luận thanh tra để trục lợi.</p>
+              <a href="https://congly.vn/su-an-han-muon-mang-cua-cac-cuu-quan-chuc-trong-vu-sai-gon-dai-ninh-466676.html" target="_blank" rel="noreferrer">Nguồn ảnh: Báo Công lý ↗</a>
+            </div>
+          </article>
+          <article className="behavior-panel behavior-panel--text" data-behavior="2" hidden>
+            <div className="behavior-panel__copy">
+              <p className="behavior-panel__number">Nhóm 03 / 03</p>
+              <h3>Nhũng nhiễu &amp; bao che</h3>
+              <ul><li>Gây khó khăn, kéo dài thủ tục để vòi vĩnh người dân và doanh nghiệp.</li><li>Giả mạo trong công tác vì vụ lợi.</li><li>Bao che người vi phạm pháp luật vì vụ lợi.</li></ul>
+              <p className="behavior-panel__example"><strong>Ví dụ: Vụ Cục Đăng kiểm</strong><br />Nhận tiền để bỏ qua sai phạm trong hoạt động đăng kiểm.</p>
+            </div>
+          </article>
+        </section>
+        <section className="part-two-scene" id="partTwoScene" aria-hidden="true" aria-label="Phần 2: Tác hại và nhiệm vụ phòng, chống tham nhũng, tiêu cực">
+          <div className="part-two-scene__backdrop" aria-hidden="true" />
+          <div className="part-two-scene__reveal">
+            <img src="assets/custom/phan-2-title.png" alt="Phần 2: Tác hại và nhiệm vụ phòng, chống tham nhũng, tiêu cực" />
+            <div className="part-two-scene__light" aria-hidden="true" />
+          </div>
+          <div className="part-two-scene__sparks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
+        </section>
+        <section className="part-two-scene part-cover--3" id="partThreeScene" aria-hidden="true" aria-label="Phần 3: Những thắng lợi vĩ đại của cách mạng Việt Nam">
+          <div className="part-two-scene__backdrop" aria-hidden="true" />
+          <div className="part-two-scene__reveal">
+            <img src="assets/custom/phan-3-title.png" alt="Phần 3: Những thắng lợi vĩ đại của cách mạng Việt Nam" />
+            <div className="part-two-scene__light" aria-hidden="true" />
+          </div>
+          <div className="part-two-scene__sparks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
+        </section>
+        <section className="part-two-scene part-cover--4" id="partFourScene" aria-hidden="true" aria-label="Phần 4: Những bài học lớn và liên hệ hiện nay">
+          <div className="part-two-scene__backdrop" aria-hidden="true" />
+          <div className="part-two-scene__reveal">
+            <img src="assets/custom/phan-4-title.png" alt="Phần 4: Những bài học lớn và liên hệ hiện nay" />
+            <div className="part-two-scene__light" aria-hidden="true" />
+          </div>
+          <div className="part-two-scene__sparks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
         </section>
         <div className="custody-scene" id="custodyScene" aria-hidden="true">
           <div className="custody-scene__gate custody-scene__gate--left"><i /><i /><i /><i /><i /></div>
@@ -125,9 +184,11 @@ export default function App() {
         </nav>
 
         <p className="hint caps" id="hint">Scroll to<br /><span id="hintWord">step inside</span></p>
-        <nav className="scroll-timeline" aria-label="Timeline nội dung">
+        <nav className="scroll-timeline" aria-label="Điều hướng trang">
+          <button className="page-arrow" id="pagePrev" type="button" aria-label="Trang trước" title="Trang trước">↑</button>
           <div className="scroll-timeline__status"><span id="timelineScript">Kịch bản: Giới thiệu chuyên đề</span><span id="timelinePercent">0%</span></div>
           <div className="scroll-timeline__track" id="timelineTrack"></div>
+          <button className="page-arrow" id="pageNext" type="button" aria-label="Trang sau" title="Trang sau">↓</button>
         </nav>
       </main>
 

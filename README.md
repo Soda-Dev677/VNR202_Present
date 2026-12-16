@@ -27,7 +27,7 @@ Bản build nằm trong `dist/` và cần được phục vụ qua HTTP(S).
 - Slide 2: tiêu đề nền đen, nhận diện tiêu cực, chuyển từ ảnh tiền sang ảnh bị còng, song sắt đóng và giữ khung cuối.
 - Timeline cho biết nội dung đang xem và cho phép nhảy giữa các phần.
 
-Phần Demo 3 và phần kết vẫn sử dụng nội dung mẫu Course of Empire, chưa chuyển thành các slide tiếp theo của chuyên đề.
+Slide 3: ba nhóm hành vi tham nhũng, chuyển theo cuộn; nhóm 1 dùng ảnh vụ Việt Á, nhóm 2 dùng ảnh vụ Sài Gòn Đại Ninh, nhóm 3 chỉ có chữ. Nguồn ảnh được dẫn trực tiếp trên slide. Phần kết vẫn sử dụng nội dung mẫu Course of Empire.
 
 ## Chỉnh nội dung và hình ảnh
 

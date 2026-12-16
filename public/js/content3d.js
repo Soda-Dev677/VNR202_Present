@@ -117,8 +117,8 @@ export function buildContent(at, end) {
     },
     {
       id: 'finale', type: 'title', range: [at('out', 3.9), at('return', 0.55)],
-      label: 'Thomas Cole, 1833–1836', title: 'Every empire believes <br class="wide">it is the exception.',
-      body: 'Thomas Cole painted this in 1836, for a country that was sixty years old.', width: 244, phoneWidth: 320,
+      label: '', title: 'Cảm ơn thầy cô và các bạn<br>đã lắng nghe!',
+      body: '', width: 244, phoneWidth: 320,
       bodyRange: [at('out', 3.9), at('finale', 3.1)],   // paragraph gives way to the button
     },
   ];
@@ -136,6 +136,6 @@ export function buildContent(at, end) {
   const TOUCH_RANGES = [[0, at('in', 1.2)], [at('out', 4.2), at('return', 0.9)], [at('return', 4.84), end + 1]];
 
   // The first chapter now uses the photograph and two scroll-driven text beats.
-  const visibleScenes = SCENES.filter((scene) => !['ch1', 'conqueror', 'sky', 'ch2', 'statue', 'water'].includes(scene.id));
+  const visibleScenes = SCENES.filter((scene) => !['ch1', 'conqueror', 'sky', 'ch2', 'statue', 'water', 'ch3', 'column'].includes(scene.id));
   return { CHAPTERS, CARD_RANGES, RAIL_RANGE, SCENES: visibleScenes, AGAIN_RANGE, AGAIN_MS, HINT_AGAIN_RANGE, TOUCH_RANGES };
 }

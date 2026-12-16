@@ -188,3 +188,129 @@ body, .display { font-family: "Be Vietnam Pro", Arial, sans-serif; }
   .chapter-title__frame { padding: 32px 18px; }
   .chapter-title h2 { font-size: 24px; }
 }
+
+/* Slide 3: full-screen documentary photographs with text overlays. */
+.behavior-scene { position: absolute; inset: 0; z-index: 2; background: #141410; color: #fbf8ee; visibility: hidden; opacity: 0; pointer-events: none; overflow: hidden; }
+.behavior-scene.is-on { visibility: visible; opacity: 1; }
+.behavior-scene__heading { position: absolute; top: 100px; left: 5vw; right: 5vw; z-index: 2; text-shadow: 0 2px 12px #000; }
+.behavior-scene__heading > p, .behavior-panel__number { color: #f3cb81; font-size: 13px; letter-spacing: .06em; }
+.behavior-scene__heading h2 { font-size: clamp(20px, 2vw, 32px); line-height: 1.4; font-weight: 500; margin: 8px 0 0; }
+.behavior-panel { position: absolute; inset: 0; }
+.behavior-panel[hidden] { display: none; }
+.behavior-panel figure { position: absolute; inset: 0; margin: 0; }
+.behavior-panel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.behavior-panel figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #000b 0%, #0005 58%, #0001 100%), linear-gradient(180deg, #0007 0%, transparent 30%, #0004 48%, #000e 100%); }
+.behavior-panel figcaption { position: absolute; z-index: 1; right: 5vw; bottom: calc(var(--timeline-space, 125px) + 6px); max-width: 35vw; font-size: 10px; color: #fbf8ee99; text-align: right; line-height: 1.5; }
+.behavior-panel__copy { position: absolute; left: 5vw; right: 5vw; bottom: calc(var(--timeline-space, 125px) + 42px); max-width: 860px; z-index: 1; text-shadow: 0 2px 12px #000b; }
+.behavior-panel h3 { font-size: clamp(28px, 3vw, 48px); line-height: 1.35; margin: 12px 0 20px; font-weight: 500; }
+.behavior-panel ul { padding-left: 24px; font-size: clamp(17px, 1.5vw, 24px); line-height: 1.6; }
+.behavior-panel li + li { margin-top: 10px; }
+.behavior-panel__example { margin-top: 22px; border-left: 2px solid #f3cb81; padding-left: 16px; font-size: clamp(16px, 1.4vw, 22px); line-height: 1.6; }
+.behavior-panel__example strong { color: #f3cb81; font-weight: 500; }
+.behavior-panel a { pointer-events: auto; display: inline-block; font-size: 12px; color: #fbf8eebb; margin-top: 12px; text-decoration: underline; }
+.behavior-panel--text { background: radial-gradient(ellipse at 80% 25%, #42331c, #141410 70%); }
+.behavior-scene__hint { position: absolute; z-index: 2; left: 5vw; bottom: var(--timeline-space, 125px); color: #fbf8eeaa; font-size: 12px; }
+.has-behavior .titles, .has-behavior .bodies, .has-behavior .centers, .has-behavior .card, .has-behavior .rail { visibility: hidden; }
+.has-behavior .header { z-index: 3; }
+.scroll-timeline__track { overflow-x: auto; }
+@media (max-width: 767px) {
+  .behavior-scene__heading { top: 80px; left: 20px; right: 20px; }
+  .behavior-scene__heading h2 { font-size: 20px; }
+  .behavior-panel__copy { left: 20px; right: 20px; bottom: calc(var(--timeline-space, 125px) + 44px); }
+  .behavior-panel h3 { font-size: 27px; margin: 8px 0 14px; }
+  .behavior-panel ul, .behavior-panel__example { font-size: 15px; line-height: 1.5; }
+  .behavior-panel__example { margin-top: 16px; }
+  .behavior-panel a { margin-top: 10px; font-size: 11px; }
+  .behavior-panel figcaption { left: 20px; right: 20px; bottom: calc(var(--timeline-space, 125px) + 25px); max-width: none; text-align: left; font-size: 9px; }
+  .behavior-scene__hint { left: 20px; font-size: 10px; }
+}
+@media (max-height: 650px) {
+  .behavior-scene__heading { top: 70px; }
+  .behavior-scene__heading h2 { font-size: 19px; }
+  .behavior-panel h3 { font-size: 26px; margin: 6px 0 10px; }
+  .behavior-panel ul, .behavior-panel__example { font-size: 14px; line-height: 1.4; }
+  .behavior-panel li + li { margin-top: 6px; }
+  .behavior-panel__example { margin-top: 12px; }
+}
+
+/* Discrete presentation pages and a compact vertical navigation rail. */
+html, body { overflow: hidden; overscroll-behavior: none; }
+.scroll { display: none; }
+.stage { touch-action: pinch-zoom; }
+.stage .scroll-timeline { inset: 50% 14px auto auto; transform: translateY(-50%); width: 38px; padding: 8px 4px; border-radius: 24px; display: flex; flex-direction: column; align-items: center; gap: 5px; z-index: 10; background: #14141099; }
+.scroll-timeline__status { display: none; }
+.scroll-timeline .scroll-timeline__track { display: flex; flex-direction: column; gap: 1px; overflow: visible; width: 28px; }
+.scroll-timeline__track button { width: 28px; height: 26px; min-width: 0; padding: 0; flex: none; font-size: 0; }
+.scroll-timeline__track button::before { inset: 9px auto auto 10px; width: 7px; height: 7px; border-radius: 50%; background: #fbf8ee66; }
+.scroll-timeline__track button::after { display: none; }
+.scroll-timeline__track button[aria-current]::before { background: #f3cb81; box-shadow: 0 0 0 3px #f3cb812a; }
+.scroll-timeline__track button:hover::before, .scroll-timeline__track button:focus-visible::before { background: #fff; }
+.page-arrow { width: 28px; height: 28px; font-family: inherit; font-size: 20px; line-height: 1; color: #fbf8ee; }
+.page-arrow:disabled { opacity: .25; cursor: default; }
+.page-arrow:focus-visible, .scroll-timeline__track button:focus-visible { outline: 1px solid #f3cb81; border-radius: 50%; }
+.rail, .stage .concept-scene__next { display: none; }
+.stage .concept-scene__copy, .behavior-panel__copy { right: 75px; }
+.behavior-scene__heading { right: 75px; }
+@media (max-width: 767px) {
+  .stage .scroll-timeline { right: 8px; width: 30px; padding: 6px 1px; }
+  .scroll-timeline__track button { height: 22px; }
+  .scroll-timeline__track button::before { top: 7px; }
+  .stage .concept-scene__copy, .behavior-panel__copy, .behavior-scene__heading { right: 54px; }
+}
+@media (max-height: 500px) {
+  .stage .scroll-timeline { gap: 0; padding-block: 4px; }
+  .scroll-timeline__track button { height: 18px; }
+  .scroll-timeline__track button::before { top: 5px; }
+  .page-arrow { height: 22px; }
+}
+
+/* Thank-you text remains over the original museum ending. */
+.title--finale .title__label:empty { display: none; }
+.title--finale .title__text { font-family: "Be Vietnam Pro", Arial, sans-serif; font-size: clamp(26px, 3.5vw, 56px); line-height: 1.4; letter-spacing: 0; text-transform: none; white-space: normal; max-width: calc(100vw - 120px); text-shadow: 0 2px 14px #000; }
+
+/* Keep the closing message in two balanced lines below the museum frame. */
+.stage .title--finale { left: 5vw; right: 70px; bottom: 34px; max-width: none; align-items: center; gap: 0; text-align: center; }
+.stage .title--finale .title__text { width: 100%; max-width: none; font-size: clamp(24px, 2.6vw, 44px); line-height: 1.4; white-space: normal; }
+.stage .title--finale .title__text br { display: initial; }
+@media (max-width: 767px) {
+  .stage .title--finale { left: 20px; right: 50px; bottom: calc(24px + var(--lift, 0px)); }
+  .stage .title--finale .title__text { font-size: clamp(20px, 3.8vw, 28px); }
+}
+@media (max-height: 500px) {
+  .stage .title--finale { bottom: 16px; }
+  .stage .title--finale .title__text { font-size: 20px; line-height: 1.3; }
+}
+/* Part 2: preserve the complete supplied artwork, with a cinematic gold reveal. */
+.part-two-scene { position: absolute; inset: 0; z-index: 3; isolation: isolate; overflow: hidden; visibility: hidden; opacity: 0; pointer-events: none; background: #1b140e; }
+.part-two-scene.is-on { visibility: visible; opacity: 1; }
+.part-two-scene__backdrop { position: absolute; inset: -30px; background: linear-gradient(#17100955, #17100955), url('../assets/custom/phan-2-title.png') center / cover; filter: blur(24px); }
+.part-two-scene__reveal { position: absolute; inset: 0; overflow: hidden; }
+.part-two-scene__reveal img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.part-two-scene.is-on .part-two-scene__reveal { animation: part-two-open 1400ms cubic-bezier(.22,.8,.25,1) both; }
+.part-two-scene.is-on img { animation: part-two-settle 1800ms cubic-bezier(.2,.8,.2,1) both; }
+.part-two-scene__light { position: absolute; inset: -40%; background: linear-gradient(110deg, transparent 40%, #ffdc8a00 44%, #ffe4a338 49%, #fff5ce55 50%, #ffdc8a00 56%, transparent 60%); mix-blend-mode: screen; opacity: 0; }
+.part-two-scene.is-on .part-two-scene__light { animation: part-two-light 1800ms ease-out 150ms both; }
+.part-two-scene__sparks { position: absolute; inset: 0; overflow: hidden; }
+.part-two-scene__sparks i { position: absolute; bottom: 7%; left: 15%; width: 3px; height: 3px; border-radius: 50%; background: #ffe99c; box-shadow: 0 0 9px #f8c767; opacity: 0; }
+.part-two-scene__sparks i:nth-child(2) { left: 31%; animation-delay: 180ms !important; }
+.part-two-scene__sparks i:nth-child(3) { left: 48%; animation-delay: 300ms !important; }
+.part-two-scene__sparks i:nth-child(4) { left: 64%; animation-delay: 100ms !important; }
+.part-two-scene__sparks i:nth-child(5) { left: 78%; animation-delay: 420ms !important; }
+.part-two-scene__sparks i:nth-child(6) { left: 89%; animation-delay: 250ms !important; }
+.part-two-scene.is-on .part-two-scene__sparks i { animation: part-two-spark 2300ms ease-out both; }
+.has-part-two .header, .has-part-two .titles, .has-part-two .bodies, .has-part-two .centers, .has-part-two .card, .has-part-two .rail { visibility: hidden; }
+@keyframes part-two-open { from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); } to { clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%); } }
+@keyframes part-two-settle { from { transform: scale(1.045); filter: brightness(.7); } to { transform: scale(1); filter: brightness(1); } }
+@keyframes part-two-light { 0% { transform: translateX(-60%); opacity: 0; } 25% { opacity: .8; } 100% { transform: translateX(65%); opacity: 0; } }
+@keyframes part-two-spark { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .75; } 100% { transform: translate(24px, -50vh); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .part-two-scene.is-on .part-two-scene__reveal, .part-two-scene.is-on img { animation: none; }
+  .part-two-scene__light, .part-two-scene__sparks { display: none; }
+}
+
+/* Keep dot navigation without arrow controls. */
+.scroll-timeline .page-arrow { display: none; }
+
+/* Each cover keeps its own artwork in the surrounding blurred background. */
+.part-cover--3 .part-two-scene__backdrop { background-image: linear-gradient(#17100955, #17100955), url('../assets/custom/phan-3-title.png'); }
+.part-cover--4 .part-two-scene__backdrop { background-image: linear-gradient(#17100955, #17100955), url('../assets/custom/phan-4-title.png'); }
