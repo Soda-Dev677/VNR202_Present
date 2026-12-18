@@ -1,3 +1,4 @@
+
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
@@ -6,5 +7,11 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   base: './',
   plugins: [react()],
-  build: { target: 'es2022', assetsDir: 'app' },   // public/assets holds the site's own files: the shell's bundle goes beside it
+  build: {
+    target: 'es2022',
+    assetsDir: 'app'
+  },
+  preview: {
+    allowedHosts: ['vnr202-present.onrender.com']
+  }
 });
