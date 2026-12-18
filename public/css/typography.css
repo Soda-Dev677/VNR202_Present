@@ -1,0 +1,113 @@
+/* Shared Vietnamese type scale, loaded after the scene styles. */
+:root {
+  --font-presentation: "Be Vietnam Pro", Arial, sans-serif;
+  --type-title: clamp(30px, 3vw, 48px);
+  --type-subtitle: clamp(20px, 1.85vw, 28px);
+  --type-body: clamp(17px, 1.45vw, 22px);
+  --type-caption: 12px;
+  --leading-title: 1.3;
+  --leading-body: 1.65;
+}
+html { -webkit-text-size-adjust: 100%; }
+body, button, input, select, textarea, .display, .caps, .body, .center {
+  font-family: var(--font-presentation);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+body { font-weight: 400; line-height: var(--leading-body); }
+h1, h2, h3, h4, p, blockquote { overflow-wrap: break-word; }
+strong, b { font-weight: 600; }
+.display, .body, .center { text-transform: none; letter-spacing: 0; }
+.concept-scene__copy h1, .concept-scene__copy h2,
+.behavior-panel h3, .chapter-title h2, .group-slide__title,
+.overlay__title {
+  font-size: var(--type-title);
+  font-weight: 600;
+  line-height: var(--leading-title);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.concept-scene__copy p, .concept-scene__copy li,
+.concept-scene__signs li, .behavior-panel ul, .behavior-panel__example,
+.group-slide__card p, .group-slide__intro, .overlay__right p,
+.group-script-dialog__body p, #forestCardSummary {
+  font-family: var(--font-presentation);
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  letter-spacing: 0;
+}
+.concept-scene__copy h1, .concept-scene__copy h2, .behavior-panel h3 { margin: 12px 0 20px; }
+.concept-scene__copy strong, .behavior-panel__example strong { font-weight: 600; }
+.group-slide__title { margin-bottom: 24px; }
+.group-slide__card h3, .behavior-scene__heading h2 {
+  font-size: var(--type-subtitle);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.group-slide__card p { text-wrap: pretty; }
+.group-slide__intro { margin-bottom: 26px; }
+.group-slide__quote { font-size: var(--type-subtitle); font-weight: 500; line-height: 1.5; letter-spacing: 0; }
+.group-slide__eyebrow, .behavior-panel__number, .chapter-title__top,
+.chapter-title__number, .title__label, .preloader__top {
+  font-size: var(--type-caption);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: .08em;
+}
+.group-slide__source, .behavior-panel figcaption, .behavior-panel a,
+.concept-scene__figure figcaption, .card__cap, .overlay__label, .overlay__year {
+  font-size: var(--type-caption);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.group-slide__number { font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+.preloader__title { font-size: clamp(21px, 2.3vw, 32px); font-weight: 600; line-height: 1.5; letter-spacing: -.01em; text-wrap: balance; }
+.preloader__frame { height: auto; min-height: 250px; max-height: 65dvh; }
+.title--hero .title__text { font-size: clamp(23px, 2.3vw, 34px); font-weight: 600; line-height: 1.45; letter-spacing: -.01em; text-wrap: balance; }
+.stage .title--finale .title__text { font-size: var(--type-title); font-weight: 600; line-height: 1.4; letter-spacing: -.015em; text-wrap: balance; }
+.header__logo { font-size: 20px; font-weight: 500; line-height: 1.5; }
+.btn-frame { font-size: clamp(17px, 1.5vw, 22px); font-weight: 500; line-height: 1.5; }
+.header__about, .sound, .overlay__close { font-weight: 500; line-height: 1.5; letter-spacing: .02em; }
+.body, .center { font-size: var(--type-body); font-weight: 400; line-height: var(--leading-body); white-space: normal; }
+.custody-scene__caption { font-size: var(--type-subtitle); font-weight: 500; line-height: 1.5; }
+.forest-card-dialog figcaption { font-family: var(--font-presentation); font-size: var(--type-subtitle); font-weight: 600; line-height: 1.4; }
+.group-script-dialog h2 { font-size: var(--type-subtitle); font-weight: 600; line-height: 1.4; }
+#forestCardContinue, .forest-journey__play { font-family: var(--font-presentation); font-size: 16px; font-weight: 500; line-height: 1.5; }
+
+/* Live text replaces the lettering baked into the three chapter images. */
+.part-two-scene .part-two-scene__backdrop {
+  background-image: linear-gradient(#21140744, #21140766), url('../assets/custom/forest-cover-background.png');
+}
+.part-two-scene__reveal {
+  display: flex; align-items: center;
+  background: linear-gradient(90deg, #2114071a 10%, #21140799 45%, #211407b3), url('../assets/custom/forest-cover-background.png') center / cover;
+}
+.part-cover__copy { position: relative; margin-left: 30%; margin-right: 8%; max-width: 1000px; padding-block: 40px; }
+.part-cover__label { color: var(--accent); font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: .15em; margin: 0 0 24px; text-transform: uppercase; }
+.part-cover__title { margin: 0; color: #f8df9b; font-family: var(--font-presentation); font-size: clamp(36px, 4vw, 68px); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 3px 25px #1b100777; }
+.part-two-scene.is-on .part-cover__copy { animation: part-two-settle 1600ms cubic-bezier(.2,.8,.2,1) both; }
+@media (max-width: 767px) {
+  :root { --type-title: clamp(27px, 5.8vw, 36px); --type-subtitle: 20px; --type-body: 16px; --type-caption: 11px; }
+  .group-slide__title { margin-bottom: 22px; }
+  .group-slide__inner { padding-bottom: 45px; }
+  .group-slide__card { padding: 18px; }
+  .preloader__title { font-size: clamp(18px, 4.5vw, 24px); }
+  .preloader__frame { min-height: 0; max-height: 72dvh; }
+  .title--hero .title__text { font-size: clamp(19px, 4.5vw, 25px); }
+  .part-cover__copy { margin-left: 7%; margin-right: 15%; }
+  .part-cover__title { font-size: clamp(32px, 7vw, 48px); }
+  .part-two-scene__reveal { background-image: linear-gradient(#21140788, #211407a6), url('../assets/custom/forest-cover-background.png'); }
+}
+@media (max-height: 650px) and (min-width: 768px) {
+  :root { --type-title: 32px; --type-subtitle: 21px; --type-body: 16px; --leading-body: 1.55; }
+  .group-slide__title { margin-bottom: 18px; }
+  .group-slide__card h3 { margin-bottom: 10px; }
+  .group-slide__source { margin-top: 18px; }
+  .preloader__title, .title--hero .title__text { font-size: 21px; line-height: 1.45; }
+  .part-cover__title { font-size: clamp(32px, 3.5vw, 48px); }
+}
+@media (prefers-reduced-motion: reduce) { .part-two-scene.is-on .part-cover__copy { animation: none; } }

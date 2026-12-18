@@ -1,0 +1,52 @@
+/* Presentation content from the supplied Group 15 script. */
+.group-slide { position: absolute; inset: 0; z-index: 5; color: var(--paper); background: #19120d; opacity: 0; visibility: hidden; pointer-events: none; }
+.group-slide::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(110deg, #1c130ef5, #21180ee8 55%, #35240bd9), var(--forest-end-frame, url("../assets/custom/forest-destination.png")); background-size: cover; background-position: center; }
+.group-slide.is-on { opacity: 1; visibility: visible; pointer-events: auto; }
+.group-slide__inner { position: relative; height: 100%; box-sizing: border-box; overflow-y: auto; padding: clamp(35px, 7vh, 80px) 95px 90px 5vw; display: flex; flex-direction: column; justify-content: center; }
+.group-slide__eyebrow { margin: 0 0 16px; color: var(--accent); font: 12px/1.5 "Be Vietnam Pro", sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+.group-slide__title { margin: 0 0 18px; max-width: 1150px; font-size: clamp(30px, 3.5vw, 58px); line-height: 1.18; font-weight: 500; letter-spacing: -.02em; }
+.group-slide__intro { margin: 0 0 22px; font-size: clamp(15px, 1.35vw, 20px); line-height: 1.6; color: #e7d9be; }
+.group-slide__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.group-slide__grid[data-count="2"], .group-slide__grid[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.group-slide__grid[data-count="5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.group-slide__card { padding: 20px 20px 24px; border-top: 1px solid #d9b97880; background: #f3cb8109; }
+.group-slide__number { display: block; margin-bottom: 12px; color: #d3ae6c; font-size: 13px; font-variant-numeric: tabular-nums; }
+.group-slide__card h3 { margin: 0 0 12px; font-size: clamp(19px, 1.8vw, 28px); line-height: 1.35; font-weight: 500; color: var(--accent); }
+.group-slide__card p { margin: 0; white-space: pre-line; font-size: clamp(15px, 1.35vw, 21px); line-height: 1.7; color: #f1e6d4; }
+.group-slide__quote { margin: 24px 0 0; color: var(--accent); font-size: clamp(20px, 2vw, 30px); line-height: 1.4; }
+.group-slide__source { margin: 25px 0 0; font-size: 11px; line-height: 1.6; color: #d0bfa4; max-width: 1000px; }
+.has-group-slide .header, .has-group-slide .titles, .has-group-slide .bodies, .has-group-slide .centers, .has-group-slide .rail, .has-group-slide .card, .has-group-slide .hint, .has-group-slide .custody-scene { visibility: hidden; }
+.group-notes-tools { position: absolute; bottom: 22px; left: 5vw; z-index: 11; display: flex; gap: 10px; }
+.group-notes-tools button { padding: 9px 15px; border: 1px solid #d9b97860; border-radius: 24px; background: #1c140ee6; color: var(--paper); font: 12px/1.4 "Be Vietnam Pro", sans-serif; cursor: pointer; }
+.group-notes-tools button:disabled { opacity: .4; cursor: default; }
+.group-notes-tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.is-veiled .group-notes-tools { visibility: hidden; }
+.group-script-dialog { position: fixed; inset: 0; box-sizing: border-box; margin: auto; width: min(850px, 92vw); max-height: 85dvh; overflow: auto; padding: 35px; border: 1px solid #b99a62; background: #f1e5ca; color: #302216; }
+.group-script-dialog::backdrop { background: #110c08cf; backdrop-filter: blur(8px); }
+.group-script-dialog h2 { font-size: 26px; line-height: 1.4; margin: 10px 0 24px; }
+.group-script-dialog__body p { font-size: 17px; line-height: 1.85; margin: 0 0 18px; }
+.group-script-dialog__close { display: block; margin-left: auto; padding: 7px 12px; border: 1px solid #846744; color: #302216; font: inherit; cursor: pointer; }
+.stage .scroll-timeline { max-height: 88dvh; }
+.scroll-timeline .scroll-timeline__track { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; flex: 0 1 auto; }
+.scroll-timeline__track button { height: 21px; }
+.scroll-timeline__track button::before { top: 7px; }
+.forest-card-dialog img { max-height: 46dvh; }
+#forestCardSummary { max-width: 580px; margin: 16px 0; font: 16px/1.7 "Be Vietnam Pro", sans-serif; }
+#forestCardContinue { padding: 12px 18px; border: 1px solid #886334; color: #382619; font: inherit; cursor: pointer; }
+@media (max-width: 767px) {
+  .group-slide__inner { padding: 40px 58px 85px 20px; justify-content: flex-start; touch-action: pan-y; }
+  .group-slide__grid, .group-slide__grid[data-count="2"], .group-slide__grid[data-count="4"], .group-slide__grid[data-count="5"] { grid-template-columns: 1fr; gap: 14px; }
+  .group-slide__card { padding: 16px; }
+  .group-slide__title { font-size: 30px; }
+  .group-slide__source { margin-bottom: 15px; }
+  .group-notes-tools { left: 20px; bottom: 15px; }
+  .group-script-dialog { padding: 22px; }
+}
+@media (max-height: 650px) and (min-width: 768px) {
+  .group-slide__inner { justify-content: flex-start; padding-top: 28px; }
+  .group-slide__title { font-size: 32px; }
+  .group-slide__card { padding: 12px 16px; }
+  .group-slide__card p { font-size: 15px; line-height: 1.55; }
+  .group-slide__eyebrow { margin-bottom: 10px; }
+  .group-slide__number { margin-bottom: 6px; }
+}

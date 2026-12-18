@@ -29,7 +29,7 @@ export default function App() {
         <section className="chapter-title" id="slide2Title" aria-hidden="true" aria-labelledby="slide2Heading">
           <p className="chapter-title__top">Chuyên đề</p>
           <div className="chapter-title__frame">
-            <h2 id="slide2Heading">Mở rộng khái niệm – Nhận diện “<span style={{ color: '#f3cb81' }}>Tiêu cực</span>”</h2>
+            <h2 id="slide2Heading">Mở rộng khái niệm – Nhận diện “<span style={{ color: 'var(--accent)' }}>Tiêu cực</span>”</h2>
           </div>
         </section>
         <section className="concept-scene" id="conceptScene" aria-hidden="true" aria-label="Khái niệm và chủ thể thực hiện hành vi tham nhũng">
@@ -67,8 +67,8 @@ export default function App() {
           </header>
           <article className="behavior-panel" data-behavior="0">
             <figure>
-              <img src="assets/custom/viet-a.jpg" alt="Phan Quốc Việt tại phiên tòa liên quan Công ty Việt Á, ngày 27/12/2023" />
-              <figcaption>Vụ Việt Á · Ảnh: Phúc Bình / Báo Thanh Niên · 27/12/2023</figcaption>
+              <img src="assets/custom/viet-a-soft.svg?v=1" alt="Phan Quốc Việt tại phiên tòa liên quan Công ty Việt Á, ngày 27/12/2023" />
+              <figcaption>Vụ Việt Á · Ảnh: Phúc Bình / Báo Thanh Niên · 27/12/2023 · Đã làm mờ mặt theo yêu cầu của nhóm</figcaption>
             </figure>
             <div className="behavior-panel__copy">
               <p className="behavior-panel__number">Nhóm 01 / 03</p>
@@ -91,7 +91,11 @@ export default function App() {
               <a href="https://congly.vn/su-an-han-muon-mang-cua-cac-cuu-quan-chuc-trong-vu-sai-gon-dai-ninh-466676.html" target="_blank" rel="noreferrer">Nguồn ảnh: Báo Công lý ↗</a>
             </div>
           </article>
-          <article className="behavior-panel behavior-panel--text" data-behavior="2" hidden>
+          <article className="behavior-panel" data-behavior="2" hidden>
+            <figure>
+              <img src="assets/custom/dang-kiem-masked.svg?v=2" alt="Ảnh minh họa vụ Cục Đăng kiểm do nhóm cung cấp; đã che mặt ba cảnh sát" />
+              <figcaption>Vụ Cục Đăng kiểm · Ảnh do nhóm cung cấp · Đã che mặt cảnh sát</figcaption>
+            </figure>
             <div className="behavior-panel__copy">
               <p className="behavior-panel__number">Nhóm 03 / 03</p>
               <h3>Nhũng nhiễu &amp; bao che</h3>
@@ -103,7 +107,10 @@ export default function App() {
         <section className="part-two-scene" id="partTwoScene" aria-hidden="true" aria-label="Phần 2: Tác hại và nhiệm vụ phòng, chống tham nhũng, tiêu cực">
           <div className="part-two-scene__backdrop" aria-hidden="true" />
           <div className="part-two-scene__reveal">
-            <img src="assets/custom/phan-2-title.png" alt="Phần 2: Tác hại và nhiệm vụ phòng, chống tham nhũng, tiêu cực" />
+            <div className="part-cover__copy">
+              <p className="part-cover__label">Phần 02</p>
+              <h2 className="part-cover__title">Tác hại và nhiệm vụ phòng, chống tham nhũng, tiêu cực</h2>
+            </div>
             <div className="part-two-scene__light" aria-hidden="true" />
           </div>
           <div className="part-two-scene__sparks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
@@ -111,7 +118,10 @@ export default function App() {
         <section className="part-two-scene part-cover--3" id="partThreeScene" aria-hidden="true" aria-label="Phần 3: Những thắng lợi vĩ đại của cách mạng Việt Nam">
           <div className="part-two-scene__backdrop" aria-hidden="true" />
           <div className="part-two-scene__reveal">
-            <img src="assets/custom/phan-3-title.png" alt="Phần 3: Những thắng lợi vĩ đại của cách mạng Việt Nam" />
+            <div className="part-cover__copy">
+              <p className="part-cover__label">Phần 03</p>
+              <h2 className="part-cover__title">Những thắng lợi vĩ đại của cách mạng Việt Nam</h2>
+            </div>
             <div className="part-two-scene__light" aria-hidden="true" />
           </div>
           <div className="part-two-scene__sparks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
@@ -119,10 +129,48 @@ export default function App() {
         <section className="part-two-scene part-cover--4" id="partFourScene" aria-hidden="true" aria-label="Phần 4: Những bài học lớn và liên hệ hiện nay">
           <div className="part-two-scene__backdrop" aria-hidden="true" />
           <div className="part-two-scene__reveal">
-            <img src="assets/custom/phan-4-title.png" alt="Phần 4: Những bài học lớn và liên hệ hiện nay" />
+            <div className="part-cover__copy">
+              <p className="part-cover__label">Phần 04</p>
+              <h2 className="part-cover__title">Những bài học lớn và liên hệ hiện nay</h2>
+            </div>
             <div className="part-two-scene__light" aria-hidden="true" />
           </div>
           <div className="part-two-scene__sparks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
+        </section>
+        <section className="forest-journey" id="forestJourney" aria-hidden="true" aria-label="Tiến vào rừng vàng">
+          <video id="forestVideo" muted playsInline preload="auto" poster="assets/custom/forest-journey-start.png" aria-hidden="true">
+            <source src="assets/custom/forest-journey-trimmed.mp4" type="video/mp4" />
+          </video>
+          <canvas className="forest-journey__canopy" tabIndex={-1} role="group" aria-label="Tranh treo: bấm vào tranh hoặc dùng phím 1 đến 5 để đưa camera lại gần" />
+          <aside id="forestInspect" className="forest-inspect" aria-labelledby="forestCardTitle" hidden>
+            <button className="forest-inspect__close" type="button" aria-label="Lùi camera về toàn cảnh">← Toàn cảnh</button>
+            <div className="forest-inspect__description" aria-live="polite">
+              <h3 id="forestCardTitle" />
+              <p id="forestCardSummary" />
+            </div>
+            <a id="forestCardSource" target="_blank" rel="noreferrer">Nguồn ảnh ↗</a>
+          </aside>
+          <div className="lesson-gallery__copy">
+            <p>PHẦN 3 / BÀI HỌC KINH NGHIỆM</p>
+            <h2>Năm bài học lớn của cách mạng Việt Nam</h2>
+            <span>Chọn một bức tranh để khám phá · Phím 1–5</span>
+          </div>
+          <button id="forestPlay" className="forest-journey__play" type="button" hidden>Phát chuyển cảnh</button>
+        </section>
+        <section className="vertical-root-gallery" id="verticalRootGallery" aria-hidden="true" aria-labelledby="verticalRootTitle" inert>
+          <canvas aria-hidden="true" />
+          <div className="vertical-root-gallery__copy">
+            <p className="vertical-root-gallery__label">Tiếp nối chuyên đề</p>
+            <h2 id="verticalRootTitle">Nội dung<br />tiếp theo</h2>
+            <p className="vertical-root-gallery__hint">Chọn một tờ giấy để đi đến phần tiếp theo.</p>
+            <p className="vertical-root-gallery__shortcut">Phím 2, 3, 4 để chọn phần</p>
+            <p className="vertical-root-gallery__status" role="status">Đang chuẩn bị cây rễ…</p>
+          </div>
+          <nav className="vertical-root-gallery__links" aria-label="Chọn phần trình bày">
+              <button type="button" data-part="part2"><span>02</span> Tác hại và nhiệm vụ phòng, chống tham nhũng, tiêu cực <span aria-hidden="true">↗</span></button>
+              <button type="button" data-part="part3"><span>03</span> Những thắng lợi vĩ đại của cách mạng Việt Nam <span aria-hidden="true">↗</span></button>
+              <button type="button" data-part="part4"><span>04</span> Những bài học lớn và liên hệ hiện nay <span aria-hidden="true">↗</span></button>
+          </nav>
         </section>
         <div className="custody-scene" id="custodyScene" aria-hidden="true">
           <div className="custody-scene__gate custody-scene__gate--left"><i /><i /><i /><i /><i /></div>

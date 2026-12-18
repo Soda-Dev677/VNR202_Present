@@ -2,10 +2,10 @@
 .scroll-timeline {
   position: absolute; left: 24px; right: 24px; bottom: 12px; z-index: 4;
   padding: 10px 14px; border: 1px solid #fbf8ee30; border-radius: 8px;
-  background: #171713d9; backdrop-filter: blur(12px); color: #fbf8ee;
+  background: #171713d9; backdrop-filter: blur(12px); color: var(--paper);
 }
 .scroll-timeline__status { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; line-height: 1.5; margin-bottom: 8px; }
-#timelinePercent { color: #f3cb81; font-variant-numeric: tabular-nums; flex: none; }
+#timelinePercent { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
 .scroll-timeline__track { display: flex; gap: 8px; }
 .scroll-timeline__track button {
   position: relative; flex: 1; padding: 8px 4px 3px; white-space: nowrap;
@@ -14,8 +14,8 @@
 .scroll-timeline__track button::before, .scroll-timeline__track button::after {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #fbf8ee30;
 }
-.scroll-timeline__track button::after { background: #f3cb81; transform: scaleX(var(--step-progress, 0)); transform-origin: left; }
-.scroll-timeline__track button[aria-current] { color: #f3cb81; font-weight: 600; }
+.scroll-timeline__track button::after { background: var(--accent); transform: scaleX(var(--step-progress, 0)); transform-origin: left; }
+.scroll-timeline__track button[aria-current] { color: var(--accent); font-weight: 600; }
 .scroll-timeline__track button:hover { color: #fff; }
 .is-veiled .scroll-timeline { visibility: hidden; }
 @media (max-width: 767px) {
@@ -27,7 +27,7 @@
 .concept-scene {
   position: absolute; inset: 0; z-index: 1; padding: 110px 5vw 80px;
   display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  align-items: center; gap: 4vw; background: #171713; color: #fbf8ee;
+  align-items: center; gap: 4vw; background: #171713; color: var(--paper);
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity 650ms ease, visibility 650ms;
 }
@@ -44,9 +44,9 @@
   font-weight: 500; margin: 16px 0 24px; text-transform: none; letter-spacing: 0;
 }
 .concept-scene__copy p, .concept-scene__copy li { font-size: clamp(16px, 1.45vw, 22px); line-height: 1.75; }
-.concept-scene__copy strong { color: #f3cb81; font-weight: 600; }
+.concept-scene__copy strong { color: var(--accent); font-weight: 600; }
 .concept-scene__copy ul { padding-left: 22px; margin-top: 12px; }
-.concept-scene__copy .concept-scene__label { font-size: 12px; color: #f3cb81; letter-spacing: .06em; }
+.concept-scene__copy .concept-scene__label { font-size: 12px; color: var(--accent); letter-spacing: .06em; }
 .concept-scene__copy .concept-scene__next { font-size: 12px; opacity: .65; margin-top: 30px; }
 .has-concept .header { z-index: 2; }
 .has-concept .card, .has-concept .rail, .has-concept .hint { display: none; }
@@ -168,10 +168,10 @@ body, .display { font-family: "Be Vietnam Pro", Arial, sans-serif; }
 .custody-scene__gate--right { right: 0; transform: translateX(calc(105% * var(--gate-open))); }
 .custody-scene__gate i { width: clamp(9px, 1.1vw, 20px); height: 100%; background: linear-gradient(90deg, #14191c, #828a8d 35%, #434d52 55%, #11171b); box-shadow: 5px 0 12px #0009; }
 .custody-scene__lock { position: absolute; left: 50%; top: 51%; transform: translate(-50%, -50%); padding: 6px 13px; border: 2px solid #939b9e; border-radius: 4px; color: #b7bec0; font-size: 35px; background: linear-gradient(120deg, #596267, #1e2529); opacity: var(--locked); }
-.custody-scene__caption { position: absolute; left: 5vw; right: 5vw; bottom: var(--timeline-space, 125px); margin: 0; padding: 20px; background: #101419de; border-left: 3px solid #f3cb81; color: #fbf8ee; font-size: clamp(20px, 2.5vw, 36px); text-align: center; opacity: var(--locked); }
+.custody-scene__caption { position: absolute; left: 5vw; right: 5vw; bottom: var(--timeline-space, 125px); margin: 0; padding: 20px; background: #101419de; border-left: 3px solid var(--accent); color: var(--paper); font-size: clamp(20px, 2.5vw, 36px); text-align: center; opacity: var(--locked); }
 /* A scroll-driven chapter heading, styled like the opening title card. */
 .chapter-title {
-  position: absolute; inset: 0; z-index: 2; background: #100c08; color: #fbf8ee;
+  position: absolute; inset: 0; z-index: 2; background: #100c08; color: var(--paper);
   display: grid; place-items: center; padding: 90px 32px var(--timeline-space, 125px);
   opacity: 0; visibility: hidden; pointer-events: none;
 }
@@ -181,7 +181,7 @@ body, .display { font-family: "Be Vietnam Pro", Arial, sans-serif; }
 .chapter-title__frame::before, .chapter-title__frame::after { content: ''; position: absolute; width: 74px; height: 28px; border-color: #fbf8ee66; border-style: solid; }
 .chapter-title__frame::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
 .chapter-title__frame::after { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
-.chapter-title__number { font-size: 13px; color: #f3cb81; margin-bottom: 18px; }
+.chapter-title__number { font-size: 13px; color: var(--accent); margin-bottom: 18px; }
 .chapter-title h2 { font-size: clamp(24px, 2.4vw, 36px); font-weight: 500; line-height: 1.5; margin: 0; }
 @media (max-width: 767px) {
   .chapter-title { padding-left: 20px; padding-right: 20px; }
@@ -190,10 +190,10 @@ body, .display { font-family: "Be Vietnam Pro", Arial, sans-serif; }
 }
 
 /* Slide 3: full-screen documentary photographs with text overlays. */
-.behavior-scene { position: absolute; inset: 0; z-index: 2; background: #141410; color: #fbf8ee; visibility: hidden; opacity: 0; pointer-events: none; overflow: hidden; }
+.behavior-scene { position: absolute; inset: 0; z-index: 2; background: #141410; color: var(--paper); visibility: hidden; opacity: 0; pointer-events: none; overflow: hidden; }
 .behavior-scene.is-on { visibility: visible; opacity: 1; }
 .behavior-scene__heading { position: absolute; top: 100px; left: 5vw; right: 5vw; z-index: 2; text-shadow: 0 2px 12px #000; }
-.behavior-scene__heading > p, .behavior-panel__number { color: #f3cb81; font-size: 13px; letter-spacing: .06em; }
+.behavior-scene__heading > p, .behavior-panel__number { color: var(--accent); font-size: 13px; letter-spacing: .06em; }
 .behavior-scene__heading h2 { font-size: clamp(20px, 2vw, 32px); line-height: 1.4; font-weight: 500; margin: 8px 0 0; }
 .behavior-panel { position: absolute; inset: 0; }
 .behavior-panel[hidden] { display: none; }
@@ -205,8 +205,8 @@ body, .display { font-family: "Be Vietnam Pro", Arial, sans-serif; }
 .behavior-panel h3 { font-size: clamp(28px, 3vw, 48px); line-height: 1.35; margin: 12px 0 20px; font-weight: 500; }
 .behavior-panel ul { padding-left: 24px; font-size: clamp(17px, 1.5vw, 24px); line-height: 1.6; }
 .behavior-panel li + li { margin-top: 10px; }
-.behavior-panel__example { margin-top: 22px; border-left: 2px solid #f3cb81; padding-left: 16px; font-size: clamp(16px, 1.4vw, 22px); line-height: 1.6; }
-.behavior-panel__example strong { color: #f3cb81; font-weight: 500; }
+.behavior-panel__example { margin-top: 22px; border-left: 2px solid var(--accent); padding-left: 16px; font-size: clamp(16px, 1.4vw, 22px); line-height: 1.6; }
+.behavior-panel__example strong { color: var(--accent); font-weight: 500; }
 .behavior-panel a { pointer-events: auto; display: inline-block; font-size: 12px; color: #fbf8eebb; margin-top: 12px; text-decoration: underline; }
 .behavior-panel--text { background: radial-gradient(ellipse at 80% 25%, #42331c, #141410 70%); }
 .behavior-scene__hint { position: absolute; z-index: 2; left: 5vw; bottom: var(--timeline-space, 125px); color: #fbf8eeaa; font-size: 12px; }
@@ -243,11 +243,11 @@ html, body { overflow: hidden; overscroll-behavior: none; }
 .scroll-timeline__track button { width: 28px; height: 26px; min-width: 0; padding: 0; flex: none; font-size: 0; }
 .scroll-timeline__track button::before { inset: 9px auto auto 10px; width: 7px; height: 7px; border-radius: 50%; background: #fbf8ee66; }
 .scroll-timeline__track button::after { display: none; }
-.scroll-timeline__track button[aria-current]::before { background: #f3cb81; box-shadow: 0 0 0 3px #f3cb812a; }
+.scroll-timeline__track button[aria-current]::before { background: var(--accent); box-shadow: 0 0 0 3px #f3cb812a; }
 .scroll-timeline__track button:hover::before, .scroll-timeline__track button:focus-visible::before { background: #fff; }
-.page-arrow { width: 28px; height: 28px; font-family: inherit; font-size: 20px; line-height: 1; color: #fbf8ee; }
+.page-arrow { width: 28px; height: 28px; font-family: inherit; font-size: 20px; line-height: 1; color: var(--paper); }
 .page-arrow:disabled { opacity: .25; cursor: default; }
-.page-arrow:focus-visible, .scroll-timeline__track button:focus-visible { outline: 1px solid #f3cb81; border-radius: 50%; }
+.page-arrow:focus-visible, .scroll-timeline__track button:focus-visible { outline: 1px solid var(--accent); border-radius: 50%; }
 .rail, .stage .concept-scene__next { display: none; }
 .stage .concept-scene__copy, .behavior-panel__copy { right: 75px; }
 .behavior-scene__heading { right: 75px; }
@@ -280,12 +280,12 @@ html, body { overflow: hidden; overscroll-behavior: none; }
   .stage .title--finale { bottom: 16px; }
   .stage .title--finale .title__text { font-size: 20px; line-height: 1.3; }
 }
-/* Part 2: preserve the complete supplied artwork, with a cinematic gold reveal. */
+/* Fullscreen title artwork with a cinematic gold reveal. */
 .part-two-scene { position: absolute; inset: 0; z-index: 3; isolation: isolate; overflow: hidden; visibility: hidden; opacity: 0; pointer-events: none; background: #1b140e; }
 .part-two-scene.is-on { visibility: visible; opacity: 1; }
-.part-two-scene__backdrop { position: absolute; inset: -30px; background: linear-gradient(#17100955, #17100955), url('../assets/custom/phan-2-title.png') center / cover; filter: blur(24px); }
+.part-two-scene__backdrop { position: absolute; inset: -30px; background: linear-gradient(#17100955, #17100955), url('../assets/custom/phan-2-forest.png') center / cover; filter: blur(24px); }
 .part-two-scene__reveal { position: absolute; inset: 0; overflow: hidden; }
-.part-two-scene__reveal img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.part-two-scene__reveal img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .part-two-scene.is-on .part-two-scene__reveal { animation: part-two-open 1400ms cubic-bezier(.22,.8,.25,1) both; }
 .part-two-scene.is-on img { animation: part-two-settle 1800ms cubic-bezier(.2,.8,.2,1) both; }
 .part-two-scene__light { position: absolute; inset: -40%; background: linear-gradient(110deg, transparent 40%, #ffdc8a00 44%, #ffe4a338 49%, #fff5ce55 50%, #ffdc8a00 56%, transparent 60%); mix-blend-mode: screen; opacity: 0; }
@@ -312,5 +312,136 @@ html, body { overflow: hidden; overscroll-behavior: none; }
 .scroll-timeline .page-arrow { display: none; }
 
 /* Each cover keeps its own artwork in the surrounding blurred background. */
-.part-cover--3 .part-two-scene__backdrop { background-image: linear-gradient(#17100955, #17100955), url('../assets/custom/phan-3-title.png'); }
-.part-cover--4 .part-two-scene__backdrop { background-image: linear-gradient(#17100955, #17100955), url('../assets/custom/phan-4-title.png'); }
+.part-cover--3 .part-two-scene__backdrop { background-image: linear-gradient(#17100955, #17100955), url('../assets/custom/phan-3-forest.png'); }
+.part-cover--4 .part-two-scene__backdrop { background-image: linear-gradient(#17100955, #17100955), url('../assets/custom/phan-4-forest.png'); }
+
+/* Shared museum palette across photographs, title cards and the closing hall. */
+:root {
+  --ink: #140f0b;
+  --paper: #f8f0df;
+  --paper-70: rgb(248 240 223 / .7);
+  --paper-60: rgb(248 240 223 / .6);
+  --paper-50: rgb(248 240 223 / .5);
+  --paper-40: rgb(248 240 223 / .4);
+  --paper-25: rgb(248 240 223 / .25);
+  --accent: #f3cb81;
+  --surface: #21180f;
+  --theme-line: rgb(243 203 129 / .3);
+}
+body, .concept-scene, .behavior-scene, .chapter-title { color: var(--paper); }
+.stage__canvas, .behavior-panel img { filter: sepia(.16) saturate(.88); }
+.concept-scene__figure::after {
+  background: linear-gradient(180deg, #140f0b55, transparent 28%, #21180f22 45%, #140f0be6 100%);
+}
+.behavior-panel figure::after {
+  background: linear-gradient(90deg, #140f0bc9, #21180f66 58%, #21180f22), linear-gradient(180deg, #140f0b88, transparent 30%, #21180f55 48%, #140f0bf2);
+}
+.chapter-title, .behavior-panel--text {
+  background: radial-gradient(ellipse at 78% 20%, #5a40252b, transparent 60%), linear-gradient(135deg, var(--surface), var(--ink) 72%);
+}
+.behavior-scene { background: var(--ink); }
+.chapter-title__frame::before, .chapter-title__frame::after { border-color: var(--theme-line); }
+.chapter-title__top, .header__logo, .preloader__top { color: var(--accent); }
+.concept-scene__copy h1, .concept-scene__copy h2, .behavior-panel h3, .chapter-title h2, .title__text { color: var(--paper); }
+.concept-scene__copy strong, .behavior-panel__example strong { color: var(--accent); }
+.behavior-panel__number, .chapter-title__number { color: var(--accent); }
+.behavior-panel__example { border-color: var(--accent); }
+.behavior-panel a, .behavior-panel figcaption { color: var(--paper-70); }
+.custody-scene__caption { background: rgb(20 15 11 / .88); border-color: var(--accent); color: var(--paper); }
+.custody-scene__gate { border-color: #494139; }
+.custody-scene__gate i { background: linear-gradient(90deg, #211d19, #8e8577 35%, #554d43 55%, #191612); }
+.custody-scene__lock { border-color: #9c9180; color: #d1c3ac; background: linear-gradient(120deg, #6b6153, #29231c); }
+.stage .scroll-timeline { background: rgb(20 15 11 / .72); border-color: var(--theme-line); }
+.scroll-timeline__track button::before { background: var(--paper-40); }
+.scroll-timeline__track button[aria-current]::before { background: var(--accent); box-shadow: 0 0 0 3px rgb(243 203 129 / .18); }
+.scroll-timeline__track button:hover::before, .scroll-timeline__track button:focus-visible::before { background: var(--paper); }
+.btn-frame { border-color: var(--theme-line); color: var(--accent); }
+.btn-frame:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.preloader__frame::before { border-color: var(--theme-line); }
+.part-two-scene { background: var(--ink); }
+.part-two-scene__reveal::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(20 15 11 / .06), transparent 35%, rgb(20 15 11 / .14)); }
+
+/* The supplied film holds its own final frame at the destination. */
+.forest-journey { position: absolute; inset: 0; z-index: 4; isolation: isolate; background: #443019 url('../assets/custom/forest-journey-start.png') center / cover; opacity: 0; visibility: hidden; pointer-events: none; }
+.forest-journey.is-on { visibility: visible; opacity: 1; }
+.forest-journey video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; }
+.forest-journey.is-ready video { opacity: 1; }
+.has-forest-page .stage__canvas, .has-forest-page .header, .has-forest-page .header *, .has-forest-page .titles, .has-forest-page .titles *, .has-forest-page .bodies, .has-forest-page .bodies *, .has-forest-page .centers, .has-forest-page .centers *, .has-forest-page .card, .has-forest-page .rail, .has-forest-page .hint { visibility: hidden !important; }
+.forest-journey video { z-index: 1; }
+.forest-journey__canopy { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 0; transform: translateY(-110%); }
+.forest-journey.is-arrived .forest-journey__canopy { opacity: 1; animation: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .forest-journey.is-arrived .forest-journey__canopy { animation: none; transform: none; } }
+.forest-journey__play { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 24px; border: 1px solid var(--accent); border-radius: 30px; background: #21180fe8; color: var(--paper); font: inherit; pointer-events: auto; }
+.forest-journey__play[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .forest-journey { transition: none; } }
+
+.forest-journey.is-arrived .forest-journey__canopy { pointer-events: auto; }
+.forest-card-dialog { position: fixed; inset: 0; margin: auto; width: fit-content; max-width: min(88vw, 720px); max-height: 92dvh; padding: 22px; border: 1px solid #c8aa75; background: #f1e5ca; color: #37251a; overflow: auto; box-shadow: 0 24px 100px #0009; pointer-events: auto; }
+.forest-card-dialog::backdrop { background: #100b07c9; backdrop-filter: blur(8px); }
+.forest-card-dialog figure { margin: 0; }
+.forest-card-dialog img { display: block; width: auto; height: auto; max-width: 100%; max-height: 72dvh; margin: auto; }
+.forest-card-dialog figcaption { margin-top: 16px; font: 16px/1.5 "Be Vietnam Pro", sans-serif; text-align: center; }
+.forest-card-dialog__close { position: absolute; right: 4px; top: 2px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #f1e5ca; color: #37251a; font-size: 28px; cursor: pointer; }
+.forest-card-dialog__close:focus-visible { outline: 2px solid #8b5d27; }
+
+/* A quieter crop and text scrim for the Viet A case photograph. */
+.behavior-panel[data-behavior="0"] img { object-position: center 20%; }
+.behavior-panel[data-behavior="0"] figure::after {
+  background: linear-gradient(90deg, #140f0bbd, #21180f50 58%, #21180f30), linear-gradient(180deg, #140f0b88, #140f0b15 28%, #140f0b99 55%, #140f0bf5);
+}
+
+.lesson-gallery__copy { display: none; position: absolute; z-index: 3; left: 5vw; right: 85px; bottom: 12vh; color: #f8edcf; pointer-events: none; text-shadow: 0 2px 18px #211408; }
+.is-lesson-gallery.is-arrived .lesson-gallery__copy { display: block; }
+.lesson-gallery__copy p { color: #f3cb81; font-size: 12px; letter-spacing: .12em; }
+.lesson-gallery__copy h2 { font-size: clamp(25px, 2.8vw, 44px); font-weight: 600; line-height: 1.35; max-width: 850px; margin: 12px 0; }
+.lesson-gallery__copy span { font-size: 14px; }
+.forest-card-dialog__source { display: block; max-width: 580px; margin: 0 0 20px; color: #70502d; font-size: 12px; line-height: 1.6; }
+.is-lesson-gallery .forest-journey__canopy { pointer-events: auto; }
+.forest-journey:not(.is-lesson-gallery) .forest-journey__canopy { pointer-events: none; }
+@media (max-width: 767px) { .lesson-gallery__copy { bottom: 14vh; left: 20px; right: 55px; } }
+
+/* Inspection stays on the hanging sheet; only navigation floats above it. */
+.forest-inspect { position: absolute; z-index: 5; top: 28px; left: 32px; display: flex; align-items: center; gap: 22px; width: auto; padding: 9px 16px; background: #241a12c9; color: #f4ead5; pointer-events: auto; }
+.forest-inspect[hidden] { display: none; }
+.forest-inspect button, .forest-inspect a { display: inline-block; margin: 0; padding: 5px 0; border: 0; border-radius: 0; background: none; color: inherit; font: 400 12px/1.5 "Be Vietnam Pro", sans-serif; text-decoration: none; cursor: pointer; }
+.forest-inspect a { color: #d6c9b0; }
+.forest-inspect button:hover, .forest-inspect a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.forest-inspect button:focus-visible, .forest-inspect a:focus-visible { outline: 2px solid #f4ead5; outline-offset: 4px; }
+.forest-inspect__description { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.is-inspecting .lesson-gallery__copy, .forest-inspect:not([hidden]) ~ .lesson-gallery__copy { display: none; }
+@media (max-width: 767px) {
+  .forest-inspect { top: 16px; left: 16px; gap: 18px; padding: 7px 12px; }
+}
+
+/* The vertical root from the supplied gallery links to Parts 2–4. */
+.vertical-root-gallery { position: absolute; inset: 0; z-index: 5; overflow: hidden; background: #5c3a1e url('../assets/custom/forest-destination.png') center / cover; opacity: 0; visibility: hidden; pointer-events: none; }
+.vertical-root-gallery::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #21160cf2 0%, #37230db3 30%, #53331144 62%, #3f260b33); }
+.vertical-root-gallery.is-on { opacity: 1; visibility: visible; pointer-events: auto; }
+.vertical-root-gallery > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vertical-root-gallery.is-on > canvas { animation: vertical-root-arrive 900ms cubic-bezier(.2,.7,.2,1) both; }
+.vertical-root-gallery__copy { position: absolute; left: 5vw; top: 50%; transform: translateY(-50%); width: 28%; pointer-events: none; color: #f4ead5; }
+.vertical-root-gallery__label { margin: 0 0 22px; color: #e5bb76; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+.vertical-root-gallery__copy h2 { margin: 0 0 28px; color: #f4ead5; font-size: clamp(32px, 3.4vw, 58px); line-height: 1.22; font-weight: 500; letter-spacing: -.025em; }
+.vertical-root-gallery__hint { max-width: 230px; margin: 0 0 38px; color: #e3d2b6; font-size: 14px; line-height: 1.8; }
+.vertical-root-gallery__shortcut, .vertical-root-gallery__status { color: #c4ac87; font-size: 11px; }
+.vertical-root-gallery__status:empty { display: none; }
+.vertical-root-gallery__links { position: absolute; inset: 0; pointer-events: none; }
+.vertical-root-gallery__links button { position: absolute; visibility: hidden; box-sizing: border-box; padding: 0; border: 0; background: transparent; color: transparent; font-size: 0; cursor: pointer; pointer-events: auto; }
+.vertical-root-gallery.is-ready .vertical-root-gallery__links button { visibility: visible; }
+.vertical-root-gallery__links button:focus-visible { outline: 2px solid #fff1c8; outline-offset: 5px; }
+.vertical-root-gallery.has-fallback .vertical-root-gallery__copy { top: 15%; transform: none; width: 80%; }
+.vertical-root-gallery.has-fallback .vertical-root-gallery__links { inset: 45% 12% 8% 5%; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.vertical-root-gallery.has-fallback .vertical-root-gallery__links button { position: static; visibility: visible; width: auto !important; height: auto !important; padding: 14px 0; border-bottom: 1px solid #dfc49266; color: #f4ead5; font: 400 18px/1.6 "Be Vietnam Pro", sans-serif; text-align: left; }
+@keyframes vertical-root-arrive { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 767px) {
+  .vertical-root-gallery__copy { top: 24px; left: 24px; right: 60px; width: auto; transform: none; }
+  .vertical-root-gallery__label { margin-bottom: 10px; font-size: 10px; }
+  .vertical-root-gallery__copy h2 { font-size: 28px; margin-bottom: 12px; }
+  .vertical-root-gallery__copy h2 br { display: none; }
+  .vertical-root-gallery__hint { max-width: none; font-size: 12px; margin-bottom: 8px; }
+  .vertical-root-gallery__shortcut { display: none; }
+  .vertical-root-gallery::before { background: linear-gradient(#21160cbb, #53331133 45%, #3f260b55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vertical-root-gallery.is-on > canvas { animation: none; }
+}

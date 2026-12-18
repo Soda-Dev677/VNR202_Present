@@ -9,7 +9,10 @@
 
    three.js r186, WebGLRenderer. No build step. */
 import * as THREE from './vendor/three.module.min.js';
+import { mountGroupPresentation, GROUP_SLIDES } from './group15-ui.js?v=3';
 import { buildContent } from './content3d.js?v=23';
+import { createForestCanopy } from './forest/forestCanopy.js?v=10';
+import { createVerticalGallery } from './forest/verticalGallery.js?v=1';
 import { buildHall } from './hall.js?v=10';
 
 /* ---------- The hall, measured on the plate (assets/hall/plate.webp, in its pixels) ---------- */
@@ -1090,14 +1093,100 @@ const timelineStops = [
   { start: pos('ch3') + 0.001, label: 'Nhóm 1', script: 'Chiếm đoạt & trục lợi trực tiếp · Việt Á' },
   { start: pos('ch3') + behaviorStep + 0.001, label: 'Nhóm 2', script: 'Lạm quyền trong công vụ · Sài Gòn Đại Ninh' },
   { start: pos('ch3') + behaviorStep * 2 + 0.001, label: 'Nhóm 3', script: 'Nhũng nhiễu & bao che · Cục Đăng kiểm' },
-  { start: pos('out') - 0.001, transitionMs: 1400, kind: 'part2', label: 'Phần 2', script: 'Tác hại và nhiệm vụ phòng, chống tham nhũng, tiêu cực' },
-  { start: pos('out') - 0.0006, transitionMs: 1400, kind: 'part3', label: 'Phần 3', script: 'Những thắng lợi vĩ đại của cách mạng Việt Nam' },
-  { start: pos('out') - 0.0003, transitionMs: 1400, kind: 'part4', label: 'Phần 4', script: 'Những bài học lớn và liên hệ hiện nay' },
+  ...['causes-external', 'causes-internal'].map((contentId, i) => ({ start: pos('out') - 0.0016 + i * 0.0001, kind: 'content', contentId, label: GROUP_SLIDES.find(s => s.id === contentId).label, script: GROUP_SLIDES.find(s => s.id === contentId).title })),
+  { start: pos('out') - 0.00145, kind: 'vertical-gallery', label: 'Cây rễ · Chọn phần', script: 'Chọn Phần 2, Phần 3 hoặc Phần 4 trên cây rễ dọc' },
+  { start: pos('out') - 0.0014, transitionMs: 1400, kind: 'part2', label: 'Phần 2', script: 'Tác hại và nhiệm vụ phòng, chống tham nhũng, tiêu cực' },
+  ...['harms', 'missions', 'determination'].map((contentId, i) => ({ start: pos('out') - 0.0012 + i * 0.0001, kind: 'content', contentId, label: GROUP_SLIDES.find(s => s.id === contentId).label, script: GROUP_SLIDES.find(s => s.id === contentId).title })),
+  { start: pos('out') - 0.0009, transitionMs: 1400, kind: 'part3', label: 'Phần 3', script: 'Những thắng lợi vĩ đại của cách mạng Việt Nam' },
+  ...['victories', 'historic-lessons', 'decisive-task', 'bridge'].flatMap((contentId, i) => {
+    const detail = { start: pos('out') - 0.0008 + i * 0.0001, kind: 'content', contentId, label: GROUP_SLIDES.find(s => s.id === contentId).label, script: GROUP_SLIDES.find(s => s.id === contentId).title };
+    return contentId === 'historic-lessons' ? [{ start: detail.start - 0.00001, kind: 'gallery', label: 'Khám phá 5 bài học', script: 'Phần 3 · Tiến vào rừng và khám phá tranh treo' }, detail] : [detail];
+  }),
+  { start: pos('out') - 0.0004, transitionMs: 1400, kind: 'part4', label: 'Phần 4', script: 'Những bài học lớn và liên hệ hiện nay' },
+  ...['practical-lessons', 'practical-society', 'practical-personal', 'student-duty'].map((contentId, i) => ({ start: pos('out') - 0.0003 + i * (0.0001 / 3), kind: 'content', contentId, label: GROUP_SLIDES.find(s => s.id === contentId).label, script: GROUP_SLIDES.find(s => s.id === contentId).title })),
   { start: pos('finale', 1), transitionMs: 3500, label: 'Cảm ơn', script: 'Quay ra bảo tàng · Cảm ơn thầy cô và các bạn' },
 ];
+const groupPresentation = mountGroupPresentation(stage);
 let presentationPage = 0;
 let presentationProgress = 0;
 let pageTransition = null;
+// Media lifecycle follows page selection, independent of the museum timeline.
+const forestJourney = el('forestJourney');
+const forestVideo = el('forestVideo');
+const forestPlay = el('forestPlay');
+const forestCanopy = createForestCanopy(forestJourney, forestVideo, reducedMotion);
+const verticalGallery = createVerticalGallery(el('verticalRootGallery'), reducedMotion);
+let forestVisit = 0;
+function finishForest() {
+  if (!['forest', 'gallery'].includes(timelineStops[presentationPage].kind)) return;
+  // Keep the video's decoded final frame; never replace it with a differently cropped still.
+  forestVideo.pause();
+  groupPresentation.captureDestination(forestVideo);
+  if (!forestJourney.classList.contains('is-arrived')) forestCanopy.setActive(true, timelineStops[presentationPage].kind === 'gallery');
+  forestJourney.classList.add('is-arrived', 'is-ready');
+  forestPlay.hidden = true;
+}
+function playForest() {
+  const visit = forestVisit;
+  forestPlay.hidden = true;
+  forestVideo.play().catch(() => {
+    if (visit === forestVisit && ['forest', 'gallery'].includes(timelineStops[presentationPage].kind)) {
+      forestJourney.classList.remove('is-ready');
+      forestPlay.hidden = false;
+    }
+  });
+}
+function setForestPage(active, gallery = false) {
+  forestVisit++;
+  // Cover the museum synchronously, including while the video is buffering.
+  stage.classList.toggle('has-forest-page', active);
+  forestCanopy.setActive(false);
+  forestVideo.pause();
+  forestPlay.hidden = true;
+  forestJourney.classList.toggle('is-on', active);
+  forestJourney.classList.toggle('is-lesson-gallery', active && gallery);
+  forestJourney.setAttribute('aria-label', gallery ? 'Năm bài học lớn của cách mạng Việt Nam' : 'Tiến vào rừng vàng');
+  forestJourney.setAttribute('aria-hidden', String(!active));
+  forestJourney.classList.remove('is-arrived', 'is-ready');
+  if (!active) return;
+  if (reducedMotion) {
+    if (forestVideo.readyState >= 1) seekForestEnd();
+    return;
+  }
+  forestVideo.currentTime = 0;
+  playForest();
+}
+forestPlay.addEventListener('click', playForest);
+forestVideo.addEventListener('playing', () => {
+  const visit = forestVisit;
+  const reveal = () => {
+    if (visit === forestVisit && ['forest', 'gallery'].includes(timelineStops[presentationPage].kind)) forestJourney.classList.add('is-ready');
+  };
+  // "playing" can fire before the decoded image reaches the compositor.
+  // Keep the first-frame poster up until an actual video frame is available.
+  if (forestVideo.requestVideoFrameCallback) forestVideo.requestVideoFrameCallback(reveal);
+  else reveal();
+});
+forestVideo.addEventListener('ended', finishForest);
+function seekForestEnd() {
+  const kind = timelineStops[presentationPage].kind;
+  if (!['forest', 'gallery'].includes(kind) || !reducedMotion) return;
+  if (Number.isFinite(forestVideo.duration)) {
+    const end = Math.max(0, forestVideo.duration - 1 / 24);
+    if (Math.abs(forestVideo.currentTime - end) < 0.03 && forestVideo.readyState >= 2) finishForest();
+    else forestVideo.currentTime = end;
+  }
+}
+forestVideo.addEventListener('loadedmetadata', seekForestEnd);
+forestVideo.addEventListener('seeked', () => {
+  if (reducedMotion) finishForest();
+});
+forestVideo.addEventListener('error', () => {
+  if (!['forest', 'gallery'].includes(timelineStops[presentationPage].kind)) return;
+  forestJourney.classList.remove('is-ready');
+  forestPlay.hidden = false;
+});
+
 const timelineButtons = timelineStops.map((stop, i) => {
   const button = document.createElement('button');
   button.type = 'button'; button.textContent = stop.label;
@@ -1113,10 +1202,14 @@ stage.style.setProperty('--timeline-space', '42px');
 el('pagePrev').addEventListener('click', () => goToPage(presentationPage - 1));
 el('pageNext').addEventListener('click', () => goToPage(presentationPage + 1));
 function updateUI(p) {
+  groupPresentation.update(timelineStops[presentationPage]);
   const coverKind = timelineStops[presentationPage].kind;
-  const partTwoOn = ['part2', 'part3', 'part4'].includes(coverKind);
+  const forestOn = coverKind === 'forest' || coverKind === 'gallery';
+  const partTwoOn = forestOn || ['part2', 'part3', 'part4', 'content', 'vertical-gallery'].includes(coverKind);
   [['part2', 'partTwoScene'], ['part3', 'partThreeScene'], ['part4', 'partFourScene']].forEach(([kind, id]) => {
-    const section = el(id), active = coverKind === kind;
+    const section = el(id);
+    // Keep the title artwork behind the media until its first frame is ready.
+    const active = coverKind === kind || (forestOn && timelineStops[presentationPage - 1]?.kind === kind);
     section.classList.toggle('is-on', active);
     section.setAttribute('aria-hidden', String(!active));
   });
@@ -1196,19 +1289,21 @@ function updateUI(p) {
 
 // Navigation
 let leap = false;   // the page has been sent somewhere (a chapter in the rail, the logo): the picture goes there at once, the films' and the last hall's weight is not put on it
-function goToPage(index) {
+function goToPage(index, animateChapter = false) {
   const nextPage = Math.max(0, Math.min(timelineStops.length - 1, index));
   if (nextPage === presentationPage) return;
   const previousPage = presentationPage;
   // Only adjacent pages with a real scene effect play the timeline.
   // Text changes and direct jumps to other pages are immediate.
   const museumEnding = nextPage === timelineStops.length - 1;
-  const duration = museumEnding ? timelineStops[nextPage].transitionMs
+  const duration = (museumEnding || animateChapter) ? timelineStops[nextPage].transitionMs
     : Math.abs(nextPage - previousPage) === 1
       ? (timelineStops[Math.max(nextPage, previousPage)].transitionMs || 0) : 0;
   // Always retain the original pull back into the museum for the thank-you page.
   const transitionFrom = museumEnding ? Math.max(current, pos('out')) : current;
   presentationPage = nextPage;
+  setForestPage(['forest', 'gallery'].includes(timelineStops[nextPage].kind), timelineStops[nextPage].kind === 'gallery');
+  verticalGallery.setActive(timelineStops[nextPage].kind === 'vertical-gallery');
   presentationProgress = timelineStops[presentationPage].start;
   pageTransition = !reducedMotion && duration > 0 ? {
     from: transitionFrom, to: presentationProgress, start: performance.now(), ms: duration,
@@ -1218,6 +1313,21 @@ function goToPage(index) {
   leap = false;
   updateUI(current);
 }
+window.addEventListener('forest-part', event => {
+  const index = timelineStops.findIndex(stop => stop.kind === event.detail);
+  if (index >= 0) {
+    // Chapter sheets always play the destination's opening effect, even when
+    // jumping over several slides from the navigation tree.
+    goToPage(index, true);
+  }
+});
+window.addEventListener('forest-topic', event => {
+  const index = timelineStops.findIndex(stop => stop.contentId === event.detail);
+  if (index >= 0) {
+    goToPage(index);
+    el('groupSlideTitle').focus({ preventScroll: true });
+  }
+});
 function scrollToProgress(p) {
   let closest = 0;
   timelineStops.forEach((stop, i) => {
@@ -1227,7 +1337,7 @@ function scrollToProgress(p) {
 }
 // A wheel gesture advances exactly one page; momentum events cannot skip pages.
 let wheelLast = -Infinity, pageChangedAt = -Infinity, wheelDistance = 0;
-const navigationBlocked = (event) => !entered || !el('overlay').hidden ||
+const navigationBlocked = (event) => !entered || !el('overlay').hidden || stage.classList.contains('has-forest-inspection') || el('groupScriptDialog').open ||
   event.target.closest?.('input, textarea, select, [contenteditable="true"]');
 window.addEventListener('wheel', (event) => {
   if (event.ctrlKey || navigationBlocked(event)) return;
@@ -1817,7 +1927,7 @@ Promise.all([
   REAL_HALL ? null : track(loadTexture('assets/hall/plate-ruin.webp', true)),
   REAL_HALL ? null : track(loadTexture('assets/hall/plate-floor-base.webp', false)),
   track(loadTexture('assets/custom/tieu-de.jpg', false)),
-  track(loadTexture('assets/hall/painting-desolation.webp', false)),
+  track(loadTexture('assets/custom/cam-on-pdf.png', false)),
   ...['ch1', 'ch2', 'ch3'].map((name) => bin(`assets/film/${name}-3d-${smallScreen ? '720' : 'hd'}.bin`)),
   probeBitmaps(),
   // the real hall: the pictures for its materials and the bust for its niches
@@ -1826,7 +1936,7 @@ Promise.all([
     conceptTexture = texture;
     pictureMaterial.uniforms.uPhotoAspect.value = texture.image.width / texture.image.height;
   }),
-  track(loadTexture('assets/custom/tien-enhanced.png', false)).then((texture) => { negativeTexture = texture; }),
+  track(loadTexture('assets/custom/tien-anonymous-oval.png', false)).then((texture) => { negativeTexture = texture; }),
   track(loadTexture('assets/custom/bi-cong-enhanced.png', false)).then((texture) => { custodyTexture = texture; }),
 ]).then(async ([plate, ruin, floorBase, painting, painting2, ch1, ch2, ch3, , floor, marble, plaster, bustMap, bustNormal, frameMap, frameNormal, frameArm, bust]) => {
   const buffers = [ch1, ch2, ch3];
